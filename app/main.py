@@ -37,3 +37,8 @@ def obter(id: int):
     if tarefa is None:
         raise HTTPException(status_code=404, detail="tarefa não encontrada")
     return tarefa
+
+
+@app.get("/tarefas")
+def listar():
+    return list(_tarefas.values())
