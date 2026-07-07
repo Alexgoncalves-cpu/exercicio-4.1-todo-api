@@ -29,3 +29,11 @@ def criar(tarefa: TarefaIn):
     _tarefas[_proximo_id] = nova
     _proximo_id += 1
     return nova
+
+
+@app.get("/tarefas/{id}")
+def obter(id: int):
+    tarefa = _tarefas.get(id)
+    if tarefa is None:
+        raise HTTPException(status_code=404, detail="tarefa não encontrada")
+    return tarefa
