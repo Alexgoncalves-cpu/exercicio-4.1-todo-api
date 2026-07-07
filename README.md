@@ -44,6 +44,23 @@ autograde validar 4.1
 | GET | `/tarefas` | lista todas |
 | PUT | `/tarefas/{id}` | atualiza `titulo` e `concluida` |
 
+## Exemplos de uso com curl
+
+```bash
+curl -s http://localhost:8000/health
+
+curl -s -X POST http://localhost:8000/tarefas \
+  -H "Content-Type: application/json" -d '{"titulo":"estudar APIs"}'
+
+curl -s http://localhost:8000/tarefas/1
+
+curl -s http://localhost:8000/tarefas
+
+curl -s -X PUT http://localhost:8000/tarefas/1 \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"estudar APIs REST","concluida":true}'
+```
+
 ## Decisões de implementação
 
 Store em memória com um `dict[int, dict]` indexado pelo `id` da tarefa e um
