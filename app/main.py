@@ -42,3 +42,12 @@ def obter(id: int):
 @app.get("/tarefas")
 def listar():
     return list(_tarefas.values())
+
+
+@app.put("/tarefas/{id}")
+def atualizar(id: int, tarefa: TarefaUpdate):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="tarefa não encontrada")
+    atualizada = {"id": id, "titulo": tarefa.titulo, "concluida": tarefa.concluida}
+    _tarefas[id] = atualizada
+    return atualizada
